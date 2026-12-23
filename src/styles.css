@@ -99,13 +99,11 @@ textarea.field {
 }
 
 .error {
+  min-height: 20px;
+  margin-top: calc(4px - var(--space-1));
   color: var(--accent-2);
   font-size: 13px;
   overflow-wrap: anywhere;
-}
-
-.error:empty {
-  display: none;
 }
 
 .output,
@@ -115,6 +113,11 @@ textarea.field {
   white-space: pre-wrap;
 }
 
+.type {
+  max-height: 60vh;
+  overflow: auto;
+}
+
 mark {
   border-radius: 2px;
   background: color-mix(in srgb, var(--accent-2) 30%, transparent);
@@ -122,12 +125,19 @@ mark {
 }
 
 .card {
-  min-height: 56px;
+  min-height: 120px;
+}
+
+.placeholder {
+  color: var(--muted);
+  font-size: 15px;
 }
 
 .count {
   color: var(--muted);
   font: 13px var(--font-mono);
+  padding: 0 14px 10px;
+  border-bottom: 1px solid var(--line);
 }
 
 .tokens {
@@ -140,12 +150,11 @@ mark {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 4px var(--space-2);
-  padding: 12px 0;
+  padding: 10px 14px;
   border-bottom: 1px solid var(--line);
 }
 
 .tokens li:last-child {
-  padding-bottom: 0;
   border-bottom: 0;
 }
 
@@ -170,6 +179,11 @@ mark {
 }
 
 @media (max-width: 719px) {
+  [role='tab'] {
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+
   .columns {
     grid-template-columns: minmax(0, 1fr);
   }

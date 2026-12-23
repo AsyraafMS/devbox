@@ -7,7 +7,7 @@ function analyze(pattern: string, sample: string): Analysis {
   try {
     return { ok: true, tokens: explainRegex(pattern), spans: matchSpans(pattern, sample) }
   } catch (error) {
-    return { ok: false, error: (error as Error).message }
+    return { ok: false, error: (error as Error).message.replace(/^Invalid regular expression: .*: /s, '') }
   }
 }
 
@@ -31,6 +31,7 @@ export function RegexTab() {
   const [pattern, setPattern] = useState('')
   const [sample, setSample] = useState('')
   const analysis = analyze(pattern, sample)
+  const isEmpty = pattern === '' || sample === ''
 
   return (
     <div className="columns">
@@ -66,7 +67,9 @@ export function RegexTab() {
         )}
       </div>
       <section className="card" aria-label="Explanation">
-        {analysis.ok && (
+        {!analysis.ok && <p className="placeholder">Fix the pattern to see it explained.</p>}
+        {analysis.ok && isEmpty && <p className="placeholder">Type a pattern to see it explained.</p>}
+        {analysis.ok && !isEmpty && (
           <>
             <p className="count">{matchLabel(analysis.spans.length)}</p>
             <ol className="tokens">

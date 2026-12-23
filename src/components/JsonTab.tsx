@@ -33,7 +33,11 @@ export function JsonTab() {
         </p>
       </div>
       <section className="card" aria-label="TypeScript type">
-        <pre className="type">{output}</pre>
+        {output === '' ? (
+          <p className="placeholder">Paste JSON to get a type.</p>
+        ) : (
+          <pre className="type">{output}</pre>
+        )}
       </section>
     </div>
   )
